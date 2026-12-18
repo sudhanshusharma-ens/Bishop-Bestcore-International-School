@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bishop Bestcore International School</title>
+  <meta name="description" content="Bishop Bestcore International School – Learn, Grow, Excel. English medium senior secondary residential school for boys and girls.">
+  <link rel="icon" type="image/png" href="Bishop_Bestcore_School_Emblem.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/flickity@2.3.0/dist/flickity.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+    /* ========== TOKENS ========== */
+    :root {
+      --navy: #1a3a6b;
+      --navy-dark: #0f2a4f;
+      --gold: #f9c74f;
+      --gold-dark: #f0b429;
+      --maroon: #8b0a0a;
+      --red: #e63946;
+      --text: #333;
+      --muted: #555;
+      --bg: #f5f7fa;
+      --white: #fff;
+      --radius: 12px;
+      --container: 1280px;
+    }
+
+    /* ========== RESET / BASE ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ========== TOP HEADER ========== */
+    .top-bar {
+      background: var(--white);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px 30px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .school-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .school-info img {
+      width: 90px;
+      height: auto;
+    }
+
+    .school-text h1 {
+      font-size: 1.35rem;
+      color: var(--maroon);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .school-text p {
+      font-size: 0.8rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    /* Contact info on the RIGHT - Smaller size */
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-icon {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c1121f;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+
+.contact-item:hover .contact-icon {
+  background: #c1121f;
+  color: #fff;
+  border-color: #c1121f;
+}
+
+.contact-text h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a2a4a;
+  margin: 0 0 1px;
+  letter-spacing: 0.3px;
+}
+
+.contact-text p,
+.contact-text a {
+  font-size: 0.78rem;
+  color: #666;
+  margin: 0;
+  text-decoration: none;
+}
+
+.contact-text a:hover {
+  color: #c1121f;
+}
+
+    /* Contact info on the RIGHT
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid #d0d0d0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c1121f;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: #c1121f;
+      color: #fff;
+      border-color: #c1121f;
+    }
+
+    .contact-text h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a2a4a;
+      margin: 0 0 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-text p,
+    .contact-text a {
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .contact-text a:hover {
+      color: #c1121f;
+    } */
+
+    /* ========== MAIN NAV ========== */
+    .main-nav {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links > li { position: relative; }
+
+    .nav-links > li > a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 14px;
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.25s;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li:focus-within > a {
+      background: var(--navy-dark);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--gold);
+      min-width: 220px;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 0 0 6px 6px;
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .nav-links > li:nth-last-child(-n+2) .dropdown {
+      left: auto;
+      right: 0;
+    }
+
+    .dropdown a {
+      color: #222;
+      padding: 11px 18px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      transition: background 0.2s;
+    }
+
+    .dropdown a:hover,
+    .dropdown a:focus-visible { background: var(--gold-dark); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    @media (min-width: 769px) {
+      .nav-links > li:hover .dropdown,
+      .nav-links > li:focus-within .dropdown {
+        display: flex;
+      }
+    }
+
+    /* ========== NOTICE BOARD ========== */
+    .notice-board {
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      min-height: 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .notice-label {
+      background: var(--navy-dark);
+      padding: 0 18px;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .marquee {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 40s linear infinite;
+      font-size: 0.9rem;
+    }
+
+    .marquee:hover .marquee-content { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-100%); }
+    }
+
+    /* ========== FLOATING ELEMENTS ========== */
+    .career-btn {
+      position: fixed;
+      left: 0;
+      top: 45%;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 8px;
+      writing-mode: vertical-rl;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .career-btn .new {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      writing-mode: horizontal-tb;
+    }
+
+    .social-sidebar {
+      position: fixed;
+      right: 0;
+      top: 40%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 999;
+    }
+
+    .social-sidebar a {
+      width: 42px;
+      height: 42px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px 0 0 8px;
+      font-size: 1.15rem;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .social-sidebar a:hover {
+      background: var(--navy-dark);
+      transform: translateX(-4px);
+    }
+
+    /* ========== HERO ========== */
+    .hero-section {
+      max-width: var(--container);
+      margin: 25px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--navy);
+      margin-bottom: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 30px;
+      margin: 25px 0;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-item span { font-size: 0.85rem; color: #666; }
+
+    .btn-explore {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-explore:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ========== FLICKITY SLIDER ========== */
+    .hero-slider {
+      min-width: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      background: #ddd;
+    }
+
+    .hero-slider .carousel-cell {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-slider .carousel-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-slider .flickity-page-dots { bottom: 15px; }
+
+    .hero-slider .flickity-page-dots .dot {
+      width: 10px;
+      height: 10px;
+      margin: 0 4px;
+      background: rgba(255, 255, 255, 0.7);
+      opacity: 1;
+    }
+
+    .hero-slider .flickity-page-dots .dot.is-selected { background: var(--gold); }
+
+    .hero-slider .flickity-prev-next-button {
+      width: 40px;
+      height: 40px;
+      background: rgba(26, 58, 107, 0.75);
+      border-radius: 50%;
+    }
+
+    .hero-slider .flickity-prev-next-button:hover { background: var(--navy); }
+    .hero-slider .flickity-button-icon { fill: var(--white); }
+
+    /* ========== GALLERY ========== */
+    .gallery-strip {
+      max-width: var(--container);
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .gallery-strip h3 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* ========== FOOTER ========== */
+    .contact-bar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 30px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .contact-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .contact-item-footer h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+
+    .contact-item-footer p,
+    .contact-item-footer a {
+      font-size: 0.9rem;
+      color: var(--white);
+      opacity: 0.92;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item-footer a:hover { text-decoration: underline; }
+
+    .copyright {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 992px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .contact-info {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero-section {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+      }
+
+      .stats { justify-content: center; }
+      .hero-slider { order: -1; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+
+      .nav-container { position: relative; }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      }
+
+      .nav-links.active { display: flex; }
+
+      .nav-links > li > a {
+        padding: 14px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dropdown,
+      .nav-links > li:nth-last-child(-n+2) .dropdown {
+        position: static;
+        background: var(--navy-dark);
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .nav-links > li.open .dropdown { display: flex; }
+
+      .dropdown a {
+        color: #eee;
+        padding-left: 36px;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .dropdown a:hover,
+      .dropdown a:focus-visible { background: var(--navy); }
+
+      .career-btn,
+      .social-sidebar { display: none; }
+
+      .school-info img { width: 75px; }
+      .school-text h1 { font-size: 1.15rem; }
+    }
+
+    @media (max-width: 640px) {
+      .contact-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        padding: 12px 15px;
+      }
+
+      .school-info {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .contact-info {
+        width: 100%;
+      }
+
+      .contact-item {
+        width: 100%;
+      }
+
+      .hero-slider .carousel-cell { aspect-ratio: 1 / 1; }
+      .stats { gap: 14px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-content { animation: none; padding-left: 0; white-space: normal; }
+      .marquee { white-space: normal; padding: 8px 12px; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <a class="school-info" href="#" aria-label="Bishop Bestcore International School – Home">
+      <img src="image/Bishop Bestcore School Emblem.png" alt="Bishop Bestcore International School emblem" width="90">
+      <div class="school-text">
+        <h1>Bishop Bestcore International School</h1>
+        <p>Knowledge Park, Ambari, Sheikhpura, Bihar</p>
+      </div>
+    </a>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="contact-text">
+          <h3>EMAIL US</h3>
+          <p><a href="mailto:bishopbestcott@gmail.com">bishopbestcott@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <div class="contact-text">
+          <h3>CALL US</h3>
+          <p><a href="tel:+918743874309">+91 8743874309</a></p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fa-regular fa-clock"></i>
+        </div>
+        <div class="contact-text">
+          <h3>OPENING TIME</h3>
+          <p>Mon - Sat 8:00 - 14:00</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="nav-container">
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#">Home</a></li>
+
+        <li>
+          <a href="#" aria-haspopup="true">About ▾</a>
+          <div class="dropdown">
+            <a href="#">About School</a>
+            <a href="#">Vision &amp; Mission</a>
+            <a href="#">Director's Desk</a>
+            <a href="#">Principal's Desk</a>
+            <a href="#">General Instruction</a>
+            <a href="#">Special Features</a>
+          </div>
+        </li>
+
+        <li>
+          <a href="#" aria-haspopup="true">Academics ▾</a>
+          <div class="dropdown">
+            <a href="#">Academic System</a>
+            <a href="#">Fee Detail</a>
+            <a href="#">Admission Procedure</a>
+            <a href="#">Transfer Certificate</a>
+            <a href="#">Curriculum</a>
+            <a href="#">Co-Curricular Activities</a>
+          </div>
+        </li>
+
+        <li>
+          <a href="#" aria-haspopup="true">Campus ▾</a>
+          <div class="dropdown">
+            <a href="#">Infrastructural Highlights</a>
+            <a href="#">Classroom</a>
+            <a href="#">School Library</a>
+            <a href="#">School Lab</a>
+            <a href="#">Play Ground</a>
+          </div>
+        </li>
+
+        <li><a href="#">Gallery</a></li>
+
+        <li>
+          <a href="#" aria-haspopup="true">Student Zone ▾</a>
+          <div class="dropdown">
+            <a href="#">Fee Detail</a>
+            <a href="#">Student Login</a>
+            <a href="#">School Toppers</a>
+            <a href="#">Downloads</a>
+            <a href="#">Online Registration</a>
+            <a href="#">Print Online Registration Form</a>
+            <a href="#">Recent Activity</a>
+            <a href="#">Alumni Registration</a>
+          </div>
+        </li>
+
+        <li><a href="#">Mandatory</a></li>
+
+        <li>
+          <a href="#" aria-haspopup="true">Contact ▾</a>
+          <div class="dropdown">
+            <a href="#">Contact Info</a>
+            <a href="#">Enquiry</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Notice Board -->
+  <div class="notice-board" role="region" aria-label="Notice board">
+    <div class="notice-label"><span aria-hidden="true">🔔</span> NOTICE BOARD</div>
+    <div class="marquee">
+      <div class="marquee-content">
+        26th January, 2027 Classes I to V • 27th January, 2027 Nursery to UKG • 28th January, 2027 Parents are requested to inform the school in advance if their ward is unable to undergo the health check-up due to any medical or personal reason. In such cases, a written application must be submitted to the Principal's Office. Thanks. Regards.
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Career Button -->
+  <a href="#" class="career-btn">Career <span class="new">NEW</span></a>
+
+  <!-- Social Sidebar -->
+  <div class="social-sidebar">
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-text">
+        <h2>Empowering Young Minds<br>For A Brighter Future</h2>
+        <p>
+          Bishop Bestcore International School is an ideal Senior Secondary residential school for boys and girls, run by “Saint Xavier’s Shikshan Sansthan”, recognized by and affiliated to the Central Board of Secondary Education (C.B.S.E.), New Delhi.
+        </p>
+        <p>
+          It is an English Medium school for quality education with special emphasis on character building and personality development.
+        </p>
+
+        <div class="stats">
+          <div class="stat-item"><strong>30+</strong><span>Years Experience</span></div>
+          <div class="stat-item"><strong>9000+</strong><span>Happy Students</span></div>
+          <div class="stat-item"><strong>100%</strong><span>Commitment</span></div>
+        </div>
+
+        <a href="#" class="btn-explore">Explore More →</a>
+      </div>
+
+      <!-- Flickity slider -->
+      <div class="hero-slider" data-flickity='{"autoPlay":3500,"wrapAround":true,"prevNextButtons":true,"pageDots":true,"pauseAutoPlayOnHover":true,"adaptiveHeight":false}'>
+        <div class="carousel-cell">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80" alt="School building" width="900" height="675">
+        </div>
+        <div class="carousel-cell">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80" alt="Students" width="900" height="675" loading="lazy">
+        </div>
+        <div class="carousel-cell">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=900&q=80" alt="Classroom" width="900" height="675" loading="lazy">
+        </div>
+        <div class="carousel-cell">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=900&q=80" alt="Campus life" width="900" height="675" loading="lazy">
+        </div>
+        <div class="carousel-cell">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=900&q=80" alt="School activities" width="900" height="675" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-strip">
+      <h3>School Life &amp; Activities</h3>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Students with certificates" width="500" height="375" loading="lazy">
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=500&q=80" alt="Students in uniform" width="500" height="375" loading="lazy">
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&q=80" alt="School activities" width="500" height="375" loading="lazy">
+        </figure>
+        <figure class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500&q=80" alt="Campus life" width="500" height="375" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="contact-bar">
+    <div class="contact-container">
+      <div class="contact-item-footer">
+        <h4>📍 Our Address</h4>
+        <p>Knowledge Park, Ambari, Sheikhpura, Bihar</p>
+      </div>
+      <div class="contact-item-footer">
+        <h4>✉ Email Us</h4>
+        <a href="mailto:bishopbestcott@gmail.com">bishopbestcott@gmail.com</a>
+      </div>
+      <div class="contact-item-footer">
+        <h4>📞 Call Us</h4>
+        <a href="tel:+918743874309">+91 8743874309</a>
+      </div>
+    </div>
+    <p class="copyright">© 2027 Bishop Bestcore International School. All rights reserved.</p>
+  </footer>
+
+  <script src="https://unpkg.com/flickity@2.3.0/dist/flickity.pkgd.min.js"></script>
+  <script>
+    (function () {
+      var toggle = document.querySelector('.menu-toggle');
+      var menu = document.getElementById('nav-links');
+      var items = menu.querySelectorAll(':scope > li');
+      var isMobile = function () { return window.innerWidth <= 768; };
+
+      function closeMenu() {
+        menu.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+        items.forEach(function (li) { li.classList.remove('open'); });
+      }
+
+      toggle.addEventListener('click', function () {
+        var open = menu.classList.toggle('active');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      items.forEach(function (li) {
+        var link = li.querySelector(':scope > a');
+        if (!li.querySelector('.dropdown')) return;
+        link.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          e.preventDefault();
+          var wasOpen = li.classList.contains('open');
+          items.forEach(function (other) { other.classList.remove('open'); });
+          if (!wasOpen) li.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (isMobile() && !e.target.closest('.main-nav')) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', function () {
+        if (!isMobile()) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
